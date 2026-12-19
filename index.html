@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<meta name="claude:search" content="Moderne Menükarte für einen Weihnachtsbrunch, fürs Handy gemacht. Eine schwebende Leiste schaltet zwischen den Buffet-Gerichten mit Hinweisen auf vegetarische Varianten und Nüsse und den Getränken mit Aperitif und Weinen um; ein Tipp beim Gericht springt zum passenden Wein. Große Serifenschrift, Flächen in Cranberry-Rot und Tannengrün, hängende Christbaumkugeln und runde Farbfelder in der Farbe des Weins; ähnlich einer modernen Restaurant-Karte.">
+<meta name="claude:search" content="Moderne Menükarte für einen Weihnachtsbrunch, fürs Handy gemacht. Eine schwebende Leiste schaltet zwischen den Buffet-Gerichten mit Hinweisen auf vegetarische Varianten und Nüsse und den Getränken mit Aperitif und Weinen um; ein Tipp auf einen Wein oder auf den Wein-Hinweis beim Gericht öffnet ein Fenster mit Verkostungsnotiz, Steckbrief und Weingut. Große Serifenschrift, Flächen in Cranberry-Rot und Tannengrün, hängende Christbaumkugeln und runde Farbfelder in der Farbe des Weins; ähnlich einer modernen Restaurant-Karte.">
 <script>document.documentElement.classList.add('js');setTimeout(()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')),4000)</script>
 <style>
 
@@ -130,14 +130,21 @@ body:not([data-tab]) .panel,body[data-tab=speisen] #speisen,body[data-tab=getrae
 #getraenke .grp h2{color:var(--gold)}#getraenke .grp small{color:rgba(255,255,255,.6)}
 .drinks{list-style:none;margin:0;padding:0;display:grid;gap:0 48px}
 @media(min-width:900px){.drinks{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.drink{display:grid;grid-template-columns:68px minmax(0,1fr);gap:18px;align-items:start;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14);transition:background .6s}
+.drink{border-bottom:1px solid rgba(255,255,255,.14);transition:background .6s}
+.db{display:grid;grid-template-columns:68px minmax(0,1fr) 22px;gap:18px;align-items:start;width:100%;padding:22px 0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent}
+.db.static{grid-template-columns:68px minmax(0,1fr);cursor:default}
+.db:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.dt{display:block}.dt>span{display:block}
+.db .h3{font:400 clamp(29px,7.6vw,34px)/1.02 var(--serif);letter-spacing:-.01em}
+.db .p{margin-top:8px;color:rgba(255,255,255,.78)}
+.more{margin-top:12px;font-size:13.5px;font-weight:500;color:var(--gold)}
+.chev{width:22px;height:22px;margin-top:22px;color:rgba(255,255,255,.55);transition:transform .2s}
+@media(hover:hover){.db:hover .chev{transform:translateX(3px);color:var(--gold)}}
 .swatch{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.6) 0 9%,transparent 32%),var(--c);box-shadow:inset 0 -8px 16px rgba(0,0,0,.22)}
 .swatch.fizz{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.6) 0 9%,transparent 32%),radial-gradient(circle at 62% 62%,rgba(255,255,255,.7) 0 3%,transparent 4%),radial-gradient(circle at 48% 78%,rgba(255,255,255,.6) 0 2.5%,transparent 3.5%),radial-gradient(circle at 72% 40%,rgba(255,255,255,.6) 0 2%,transparent 3%),var(--c)}
 .swatch.lime{box-shadow:inset 0 -8px 16px rgba(0,0,0,.2),0 0 0 4px #b9e29b}
-.drink h3{font-size:clamp(29px,7.6vw,34px);line-height:1.02}
-.drink .o{margin:6px 0 0;font-size:14px;font-weight:500;color:var(--gold)}
-.drink p{margin:8px 0 0;color:rgba(255,255,255,.78)}
-.drink .na{display:inline-block;margin-top:10px;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.85)}
+.drink .o{margin-top:6px;font-size:14px;font-weight:500;color:var(--gold)}
+.drink .na{display:inline-block!important;margin-top:10px;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.85)}
 .drink.hl{animation:hl 1.8s ease}
 @keyframes hl{0%,40%{background:rgba(242,193,78,.18)}100%{background:transparent}}
 </style>
@@ -146,24 +153,16 @@ body:not([data-tab]) .panel,body[data-tab=speisen] #speisen,body[data-tab=getrae
     <h2 class="big">Getränke</h2>
     <div class="grp"><h2>Aperitif</h2><small>zum Anstoßen</small></div>
     <ul class="drinks">
-      <li class="drink rv" id="w-royal"><span class="swatch fizz" style="--c:#b3203a"></span>
-        <div><h3>Granatapfel-Royal</h3><p class="o">Pierre Girard Crémant de Loire Brut</p>
-        <p>Crémant mit Granatapfelsaft und ein paar Kernen im Glas.</p></div></li>
-      <li class="drink rv" id="w-ingwer"><span class="swatch lime" style="--c:#e0566c"></span>
-        <div><h3>Granatapfel-Ingwer</h3><p class="o">Granatapfelsaft, Ginger Ale und Limette</p>
-        <span class="na">ohne Alkohol</span></div></li>
+      <li class="drink rv" id="w-royal"><button class="db" type="button" data-d="royal" aria-haspopup="dialog"><span class="swatch fizz" style="--c:#b3203a"></span><span class="dt"><span class="h3">Granatapfel-Royal</span><span class="o">Pierre Girard Crémant de Loire Brut</span><span class="p">Crémant mit Granatapfelsaft und ein paar Kernen im Glas.</span><span class="more">Details zum Crémant</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></li>
+      <li class="drink rv" id="w-ingwer"><div class="db static"><span class="swatch lime" style="--c:#e0566c"></span>
+        <span class="dt"><span class="h3">Granatapfel-Ingwer</span><span class="o">Granatapfelsaft, Ginger Ale und Limette</span>
+        <span class="na">ohne Alkohol</span></span></div></li>
     </ul>
     <div class="grp"><h2>Weine</h2><small>3 Weine</small></div>
     <ul class="drinks">
-      <li class="drink rv" id="w-weissburgunder"><span class="swatch" style="--c:#ecd88c"></span>
-        <div><h3>Weißburgunder 2025</h3><p class="o">Karl Pfaffmann · Pfalz</p>
-        <p>Zur Quiche und zur Petersilienwurzel-Suppe.</p></div></li>
-      <li class="drink rv" id="w-riesling"><span class="swatch" style="--c:#dfe49b"></span>
-        <div><h3>Riesling 2025</h3><p class="o">Weingut Stefan Winter · Rheinhessen</p>
-        <p>Mit etwas Restsüße. Zum Feldsalat mit Ziegenkäse und Birne.</p></div></li>
-      <li class="drink rv" id="w-pinot"><span class="swatch" style="--c:#9e1f36"></span>
-        <div><h3>Pinot Noir 2024</h3><p class="o">Sonnenhof</p>
-        <p>Leicht gekühlt. Zum Pulled Turkey Burger.</p></div></li>
+      <li class="drink rv" id="w-weissburgunder"><button class="db" type="button" data-d="weissburgunder" aria-haspopup="dialog"><span class="swatch" style="--c:#ecd88c"></span><span class="dt"><span class="h3">Weißburgunder 2025</span><span class="o">Karl Pfaffmann · Pfalz</span><span class="p">Zur Quiche und zur Petersilienwurzel-Suppe.</span><span class="more">Details zum Wein</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></li>
+      <li class="drink rv" id="w-riesling"><button class="db" type="button" data-d="riesling" aria-haspopup="dialog"><span class="swatch" style="--c:#dfe49b"></span><span class="dt"><span class="h3">Riesling 2025</span><span class="o">Weingut Stefan Winter · Rheinhessen</span><span class="p">Mit etwas Restsüße. Zum Feldsalat mit Ziegenkäse und Birne.</span><span class="more">Details zum Wein</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></li>
+      <li class="drink rv" id="w-pinot"><button class="db" type="button" data-d="pinot" aria-haspopup="dialog"><span class="swatch" style="--c:#9e1f36"></span><span class="dt"><span class="h3">Pinot Noir 2024</span><span class="o">Weingut Sonnenhof · Kaiserstuhl</span><span class="p">Leicht gekühlt. Zum Pulled Turkey Burger.</span><span class="more">Details zum Wein</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></li>
     </ul>
   </div>
 </section>
@@ -180,6 +179,47 @@ footer h2{font-size:clamp(48px,12vw,80px);line-height:.9;font-style:italic}
     <h2>Frohe Weihnachten</h2>
   </div>
 </footer>
+
+<style>
+#sheet{padding:0;border:0;width:100%;max-width:640px;max-height:90svh;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--green);color:#fff;box-shadow:0 -20px 60px rgba(0,0,0,.35);overflow:hidden}
+#sheet::backdrop{background:rgba(8,18,12,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#sheet[open]{animation:up .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#sheet{margin:auto;border-radius:26px}}
+.sh{max-height:90svh;overflow-y:auto;overscroll-behavior:contain;padding:14px 24px calc(30px + env(safe-area-inset-bottom))}
+.grab{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:0 auto 10px}
+.shx{position:sticky;top:0;float:right;width:44px;height:44px;margin:-4px -10px 0 0;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center;z-index:1}
+.shx svg{width:20px;height:20px}
+.st{display:flex;gap:18px;align-items:center;margin:10px 0 18px;clear:both}
+.st .swatch{width:84px;height:84px;flex:none}
+#s-name{font-size:clamp(32px,8vw,40px);line-height:1;letter-spacing:-.015em}
+#s-sub{margin:6px 0 0;font-size:14.5px;font-weight:500;color:var(--gold)}
+#s-lead{margin:0 0 22px;font:italic 400 22px/1.3 var(--serif);color:#ffe3e8}
+.sec{border-top:1px solid rgba(255,255,255,.14);padding:16px 0 18px}
+.sec h4{margin:0 0 10px;font:400 italic 24px/1.1 var(--serif);color:var(--gold)}
+.sec p{margin:0;color:rgba(255,255,255,.86)}
+.notes{display:grid;gap:12px;margin:0}
+.notes dt{font-size:13px;font-weight:600;color:rgba(255,255,255,.6)}
+.notes dd{margin:2px 0 0;color:rgba(255,255,255,.92)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:0}
+.facts div{min-width:0}
+.facts dt{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.6)}
+.facts dd{margin:2px 0 0;font-weight:500}
+.src{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.55)}
+</style>
+<dialog id="sheet" aria-labelledby="s-name">
+  <div class="sh">
+    <div class="grab" aria-hidden="true"></div>
+    <button class="shx" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
+    <div class="st"><span class="swatch" id="s-sw"></span><div><h3 id="s-name"></h3><p id="s-sub"></p></div></div>
+    <p id="s-lead"></p>
+    <div class="sec" id="s-mixsec"><h4>So wird er gemischt</h4><p id="s-mix"></p></div>
+    <div class="sec"><h4>Im Glas</h4><dl class="notes" id="s-notes"></dl></div>
+    <div class="sec"><h4>Steckbrief</h4><dl class="facts" id="s-facts"></dl></div>
+    <div class="sec"><h4>Passt heute zu</h4><p id="s-pair"></p></div>
+    <div class="sec"><h4 id="s-ph"></h4><p id="s-prod"></p><p class="src" id="s-src"></p></div>
+  </div>
+</dialog>
 
 <script>
 {
@@ -209,17 +249,85 @@ footer h2{font-size:clamp(48px,12vw,80px);line-height:.9;font-style:italic}
   addEventListener('hashchange', () => show(location.hash.slice(1)));
   show(location.hash.slice(1));
 
+
+  const W = {
+    royal: { c: '#b3203a', fizz: true, name: 'Granatapfel-Royal', sub: 'Pierre Girard · Crémant de Loire Brut',
+      lead: 'Der Aperitif zum Ankommen: trockener Crémant von der Loire mit einem Schuss Granatapfel.',
+      mix: '2\u00a0cl Granatapfelsaft ins Glas geben, mit gut gekühltem Crémant auffüllen und ein paar Granatapfelkerne dazu.',
+      notes: [['Farbe', 'Gelb mit strohgoldenen Reflexen, feine Perlage.'], ['Duft', 'Blumig, mit einer fruchtigen Note, die an Trockenfrüchte erinnert.'], ['Gaumen', 'Ausdrucksstark und fruchtig, mit einer leicht rauchigen Nuance.']],
+      facts: [['Rebsorten', 'Chardonnay, Chenin Blanc'], ['Herkunft', 'Loire, Frankreich (AOP)'], ['Boden', 'Lehm und Kalkstein'], ['Dosage', 'Brut, 10\u00a0g/l'], ['Alkohol', '12,5\u00a0% vol'], ['Trinktemperatur', '6–8\u00a0°C']],
+      pair: 'Zum Anstoßen. Pur passt der Crémant laut Händler vom Aperitif bis zum Ende des Menüs.',
+      ph: 'Crémant de Loire', prod: 'Crémant de Loire entsteht wie Champagner durch eine zweite Gärung in der Flasche und reift mindestens neun Monate auf der Hefe. Die wichtigste Rebsorte der Appellation ist der Chenin Blanc.',
+      src: 'Angaben: Globus, Interloire (Vins de Loire)' },
+    weissburgunder: { c: '#ecd88c', name: 'Weißburgunder 2025', sub: 'Weingut Karl Pfaffmann · Pfalz',
+      lead: 'Trocken, frisch und cremig zugleich.',
+      notes: [['Farbe', 'Helles Strohgelb mit grünem Saum.'], ['Duft', 'Grüne Birne, Nektarine und Mango, dazu Mandelblüte und ein Hauch frischer Kräuter.'], ['Gaumen', 'Cremige Burgunder-Art trifft frische Säure: geradlinig, saftig und schmelzig, mit feinem, würzigem Nachhall.']],
+      facts: [['Rebsorte', 'Weißburgunder'], ['Herkunft', 'Pfalz, Deutschland'], ['Geschmack', 'trocken'], ['Alkohol', '12,5\u00a0% vol'], ['Trinktemperatur', '8–10\u00a0°C'], ['Trinkreife', 'jetzt und weitere 2–3 Jahre']],
+      pair: 'Winterquiche und Petersilienwurzel-Suppe. Der Schmelz passt zu Sahne, Käse und Haselnussbutter, die Säure hält dagegen.',
+      ph: 'Das Weingut', prod: 'Das Weingut Karl Pfaffmann liegt in Walsheim in der Südpfalz. Heute führt es Markus Pfaffmann, der Enkel des Gründers Karl Pfaffmann.',
+      src: 'Angaben: Jacques’ Wein-Depot, Wein Wolf' },
+    riesling: { c: '#dfe49b', name: 'Riesling 2025', sub: 'Weingut Stefan Winter · Rheinhessen',
+      lead: 'Fruchtig, mit spürbarer Restsüße und knackiger Frische.',
+      notes: [['Duft', 'Grüner Apfel und reife Aprikose, dazu ein Hauch frisch geriebener Zitronenschale.'], ['Gaumen', 'Gut dosierte Fruchtsüße trifft auf knackige Frische.']],
+      facts: [['Rebsorte', 'Riesling'], ['Herkunft', 'Rheinhessen, Deutschland'], ['Stil', 'aromatisch und fruchtbetont'], ['Alkohol', '12\u00a0% vol'], ['Restzucker', 'rund 10\u00a0g/l'], ['Trinktemperatur', '10\u00a0°C']],
+      pair: 'Feldsalat mit Birne, Granatapfel und Ziegenkäse. Die Restsüße fängt das Essig-Dressing auf, ein ganz trockener Riesling wirkte daneben dünn.',
+      ph: 'Das Weingut', prod: 'Stefan Winter bewirtschaftet rund 20 Hektar in Dittelsheim-Heßloch. Seit 2013 ist das Weingut Mitglied im Verband Deutscher Prädikatsweingüter (VDP).',
+      src: 'Angaben: Jacques’ Wein-Depot, VDP' },
+    pinot: { c: '#9e1f36', name: 'Pinot Noir 2024', sub: 'Weingut Sonnenhof · Kaiserstuhl, Baden',
+      lead: 'Spätburgunder mit Blick nach Burgund: elegant und vollmundig.',
+      notes: [['Farbe', 'Sattes Purpur-Granat.'], ['Gaumen', 'Elegant und vollmundig, mit würzig-pikanten Noten und langem Nachhall.']],
+      facts: [['Rebsorte', 'Pinot Noir (Spätburgunder)'], ['Herkunft', 'Kaiserstuhl, Baden'], ['Stil', 'mittelkräftig und ausgewogen'], ['Lese', 'von Hand'], ['Trinktemperatur', 'leicht gekühlt, etwa 15\u00a0°C']],
+      pair: 'Pulled Turkey Burger. Viel Frucht und wenig Gerbstoff passen zur rauchig-süßen BBQ-Sauce. Der Händler empfiehlt ihn außerdem zu Wild und mildem Käse.',
+      ph: 'Das Weingut', prod: 'Der Sonnenhof der Familie Mattmüller liegt in Ihringen am Kaiserstuhl, dem wärmsten Ort Deutschlands. Drei Generationen arbeiten im Betrieb mit, geführt wird er von Michael Mattmüller.',
+      src: 'Angaben: Jacques’ Wein-Depot' }
+  };
+  const sheet = document.getElementById('sheet');
+  const $ = id => document.getElementById(id);
+  const list = (el, rows) => {
+    el.textContent = '';
+    rows.forEach(([k, v]) => {
+      const box = document.createElement('div');
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      box.append(dt, dd); el.append(box);
+    });
+  };
+  let lastFocus = null;
+  const openWine = key => {
+    const w = W[key];
+    if (!w || !sheet) return;
+    $('s-sw').className = 'swatch' + (w.fizz ? ' fizz' : '');
+    $('s-sw').style.setProperty('--c', w.c);
+    $('s-name').textContent = w.name;
+    $('s-sub').textContent = w.sub;
+    $('s-lead').textContent = w.lead;
+    $('s-mixsec').hidden = !w.mix;
+    $('s-mix').textContent = w.mix || '';
+    list($('s-notes'), w.notes);
+    list($('s-facts'), w.facts);
+    $('s-pair').textContent = w.pair;
+    $('s-ph').textContent = w.ph;
+    $('s-prod').textContent = w.prod;
+    $('s-src').textContent = w.src;
+    lastFocus = document.activeElement;
+    try { sheet.showModal(); } catch (_) { sheet.setAttribute('open', ''); }
+    sheet.querySelector('.sh').scrollTop = 0;
+    document.documentElement.style.overflow = 'hidden';
+  };
+  const closeWine = () => { if (sheet.open) sheet.close(); };
+  if (sheet) {
+    sheet.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    });
+    sheet.addEventListener('click', e => { if (e.target === sheet) closeWine(); });
+    sheet.querySelector('.shx').addEventListener('click', closeWine);
+  }
+  document.querySelectorAll('.db[data-d]').forEach(b => b.addEventListener('click', () => openWine(b.dataset.d)));
+
   document.querySelectorAll('.dazu').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    show('getraenke');
-    setHash('getraenke');
-    const w = document.getElementById(a.dataset.w);
-    if (!w) return;
-    w.classList.add('in');
-    requestAnimationFrame(() => {
-      w.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      w.classList.remove('hl'); void w.offsetWidth; w.classList.add('hl');
-    });
+    openWine(a.dataset.w.replace(/^w-/, ''));
   }));
 
   const items = document.querySelectorAll('.rv');
